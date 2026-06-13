@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# СпортКейсы
 
-## Getting Started
+Геймифицированная платформа для спортсменов в стиле CS:GO drop-сайтов. Кейсы открываются за спорт-коины, которые начисляются за тренировки из Strava.
 
-First, run the development server:
+## Стек
+
+- Next.js 16 (App Router)
+- Tailwind CSS 4
+- Supabase (Auth, PostgreSQL, RLS)
+
+## Быстрый старт
 
 ```bash
+cp .env.example .env.local
+# Заполните переменные Supabase и Strava
+
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Миграции
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Примените SQL из `supabase/migrations/` в Supabase SQL Editor или через CLI:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+supabase db push
+```
 
-## Learn More
+## Переменные окружения
 
-To learn more about Next.js, take a look at the following resources:
+См. `.env.example`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Основные маршруты
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Маршрут | Описание |
+|---------|----------|
+| `/` | Каталог кейсов |
+| `/cases/[id]` | Открытие кейса (рулетка) |
+| `/profile` | Баланс, Strava, инвентарь |
+| `/api/strava/webhook` | Вебхук начисления коинов |
+| `/api/strava/callback` | OAuth привязка Strava |
 
-## Deploy on Vercel
+## Формулы коинов
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Бег: 1 км = 10 коинов
+- Велосипед: 1 км = 4 коина
+- Плавание: 100 м = 5 коинов
+- Premium: ×2
