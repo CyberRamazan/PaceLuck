@@ -46,3 +46,4 @@ supabase db push
 - Велосипед: 1 км = 4 коина
 - Плавание: 100 м = 5 коинов
 - Premium: ×2
+# PaceLuck
